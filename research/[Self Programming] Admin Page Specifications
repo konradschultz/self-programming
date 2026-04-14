@@ -1,0 +1,256 @@
+# [Self Programming] Admin Page Specifications
+
+## Overview
+The Self Programming Admin Page serves as the central "Mission Control" for the platform, providing the Technical Product Syndicate and operational teams with total visibility and control over the ecosystem. As a high-performance wellness platform powered by the Claude API and the 3-6-9 method, the Admin interface is designed to manage complex user lifecycles, monitor AI-driven belief reframing sessions, oversee subscription health, and ensure the system's security and compliance. It bridges the gap between raw data and actionable insights, allowing administrators to optimize the user experience for "Stalled Strivers" like Elena Vance and Marcus Thorne.
+
+## User Personas
+
+### Primary User: Platform Administrator
+*   **Role:** The "System Architect" responsible for the overall health and configuration of the Self Programming ecosystem.
+*   **Goals:** Managing global system settings, overseeing high-level subscription metrics, configuring Claude API parameters, and managing the internal role hierarchy.
+*   **Pain Points:** Lack of real-time visibility into API latency, difficulty in bulk-managing user tiers, and manual processes for system-wide branding updates.
+
+### Secondary User: Support Administrator
+*   **Role:** The "User Advocate" focused on direct customer success and troubleshooting.
+*   **Goals:** Assisting users with account access, manually adjusting subscription credits, reviewing flagged AI sessions for quality control, and resolving billing disputes.
+*   **Pain Points:** Slow lookup times for user session history, restricted access to billing logs, and fragmented tools for user communication.
+
+## Features and Functionality
+
+### 1. User Management
+*   **User Directory:** A high-performance data table with advanced filtering (by Awareness Stage, Subscription Tier, Activity Level).
+*   **User Detail View:** A 360-degree view of the user profile, including their "Core Limiting Belief," 3-6-9 streak history, and a chronological log of AI-guided reframing sessions.
+*   **Creation/Editing:** Ability to manually create test accounts or edit user metadata (e.g., Awareness Stage tagging).
+*   **Suspension/Deletion:** One-click suspension for terms of service violations and a GDPR-compliant "Right to be Forgotten" deletion workflow.
+
+### 2. Subscription and Revenue Management
+*   **Plan Configuration:** Interface to manage the $9.99/month "Striver" plan, annual "Optimizer" tiers, and promotional trial periods.
+*   **Usage Monitoring:** Real-time tracking of Claude API token consumption per user to prevent abuse and manage margins.
+*   **Billing Integration:** Direct sync with Stripe/App Store Connect for invoice management and refund processing.
+*   **Promotional Tools:** Coupon code generator and referral program management for the "3-6-9 Manifestation Guide" lead magnet.
+
+### 3. Security and Compliance
+*   **Role Management:** Granular control over internal Admin roles (Super Admin, Support, Billing, Content).
+*   **Audit Logging:** Immutable record of every administrative action taken within the dashboard.
+*   **Compliance Settings:** Management of GDPR/CCPA data requests and privacy policy versioning.
+*   **Security Settings:** Two-factor authentication (2FA) enforcement for all Admin users and IP whitelisting for sensitive operations.
+
+### 4. System Configuration
+*   **Integration Management:** Configuration of Claude API keys, SendGrid for the "Mental Rewire" email sequence, and S3 for report storage.
+*   **Notification Settings:** Management of global push notification templates for 3-6-9 reminders.
+*   **Localization Settings:** Language strings management for future global expansion.
+*   **Branding Settings:** Control over the "Empathetic Intellectual" visual system (colors, logos, typography) across the app and landing pages.
+
+## User Interface Design
+
+### Layout
+The Admin Page utilizes a **Responsive Three-Pane Layout**:
+*   **Left Sidebar:** Persistent navigation containing links to Users, Revenue, System, and Security. Collapsible on smaller viewports.
+*   **Header:** Breadcrumbs, global search bar (User/Invoice ID), and Admin Profile dropdown with 2FA status.
+*   **Main Content Area:** Dynamic area using a "Card-in-Grid" system for data visualizations and full-width "Data Tables" for list views.
+*   **Footer:** System status indicators (Claude API Latency: Green/Yellow/Red) and versioning info.
+
+### Key UI Components
+*   **Data Tables:** Sortable, searchable tables with "Bulk Action" checkboxes and status badges (e.g., Active, Trial, Suspended).
+*   **Analytics Cards:** High-level KPIs (MRR, Churn, Active Streaks) with sparkline visualizations.
+*   **Modals:** Used for destructive actions (e.g., "Confirm User Deletion") and quick-edit forms.
+*   **Status Badges:** Color-coded pills (Teal for Active, Amber for Trial, Charcoal for Canceled).
+
+### Visual Design
+The UI strictly adheres to the **Self Programming Brand Identity**:
+*   **Color Palette:** Backgrounds in Clean White (#F8F8F8), sidebars in Deep Teal (#007A7A), and primary actions in Soft Gold (#D4AF37).
+*   **Typography:** Montserrat for dashboard headers; Open Sans for data-heavy table rows.
+*   **Micro-interactions:** Subtle hover states on navigation items and loading skeletons for API-dependent data cards.
+
+## Database Schema
+
+### Users Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| user_id | UUID | PK |
+| email | VARCHAR(255) | Unique |
+| awareness_stage | VARCHAR(50) | - |
+| core_belief | TEXT | - |
+| created_at | TIMESTAMP | - |
+
+### Roles Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| role_id | UUID | PK |
+| role_name | VARCHAR(50) | Unique |
+| description | TEXT | - |
+
+### Permissions Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| permission_id | UUID | PK |
+| action_resource | VARCHAR(100) | Unique (e.g., "view:users") |
+
+### Role Permissions Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| role_id | UUID | FK |
+| permission_id | UUID | FK |
+
+### Subscription Plans Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| plan_id | UUID | PK |
+| name | VARCHAR(100) | - |
+| price_monthly | DECIMAL(10,2) | - |
+| api_token_limit | INTEGER | - |
+
+### Customer Subscriptions Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| subscription_id | UUID | PK |
+| user_id | UUID | FK |
+| plan_id | UUID | FK |
+| status | VARCHAR(50) | - |
+| current_period_end | TIMESTAMP | - |
+
+### Usage Records Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| usage_id | UUID | PK |
+| user_id | UUID | FK |
+| tokens_used | INTEGER | - |
+| session_type | VARCHAR(50) | - |
+| recorded_at | TIMESTAMP | - |
+
+### Audit Logs Table
+| Column | Type | Key |
+| :--- | :--- | :--- |
+| log_id | UUID | PK |
+| admin_id | UUID | FK |
+| action | VARCHAR(255) | - |
+| target_resource | VARCHAR(255) | - |
+| timestamp | TIMESTAMP | - |
+
+## Security Roles and Permissions
+
+### Role Hierarchy
+1.  **Super Administrator:** Full access to all system, security, and financial data.
+2.  **Platform Manager:** Can manage users, subscriptions, and content, but cannot edit security roles.
+3.  **Support Lead:** Can view all user data and session history; can process refunds.
+4.  **Support Associate:** Can view user profiles and reset passwords; limited access to session transcripts.
+5.  **Billing Specialist:** Restricted access to revenue dashboards and invoice management only.
+
+### Permission Categories
+*   **User Management:** `view:users`, `edit:users`, `suspend:users`, `delete:users`.
+*   **Subscription Management:** `view:revenue`, `edit:plans`, `issue:refunds`.
+*   **System Config:** `edit:api_settings`, `edit:branding`, `view:audit_logs`.
+
+## API Endpoints
+
+### User Management Endpoints
+*   `GET /admin/api/v1/users` - Fetch paginated user list.
+*   `GET /admin/api/v1/users/{id}` - Fetch detailed user profile and session history.
+*   `PUT /admin/api/v1/users/{id}` - Update user metadata or awareness stage.
+*   `DELETE /admin/api/v1/users/{id}` - Trigger GDPR-compliant deletion.
+
+### Subscription Management Endpoints
+*   `GET /admin/api/v1/subscriptions/metrics` - Fetch MRR and churn data.
+*   `POST /admin/api/v1/subscriptions/refund` - Process a partial or full refund.
+*   `PUT /admin/api/v1/plans/{id}` - Update pricing or token limits.
+
+### Audit and Security Endpoints
+*   `GET /admin/api/v1/audit-logs` - Fetch system-wide activity logs.
+*   `POST /admin/api/v1/roles` - Create or update an administrative role.
+
+## User Flows
+
+### User Management Flow
+1.  Admin logs in and navigates to the **User Directory**.
+2.  Admin uses the **Filter** to find users in the "Problem Aware" stage with low activity.
+3.  Admin clicks on **Elena Vance** to view her profile.
+4.  Admin reviews her **Session History** to see if the Claude API is providing high-quality reframes.
+5.  Admin adds a **Support Note** regarding her progress.
+
+### Subscription Management Flow
+1.  Admin navigates to **Revenue Dashboard**.
+2.  Admin identifies a billing error reported by a user.
+3.  Admin clicks **Issue Refund** on the specific transaction card.
+4.  System prompts for **Reason for Refund** (stored in Audit Log).
+5.  Admin confirms, and the system syncs with Stripe to process the credit.
+
+### Role and Permission Management Flow
+1.  Super Admin navigates to **Security > Roles**.
+2.  Super Admin selects **"Support Associate"**.
+3.  Super Admin toggles the **"view:session_transcripts"** permission to 'OFF' for a new trainee.
+4.  Super Admin clicks **Save Changes**.
+5.  The system immediately updates the RBAC cache.
+
+## Error Handling
+*   **Destructive Actions:** All "Delete" or "Suspend" actions require a secondary confirmation modal with a text-input verification (e.g., "Type DELETE to confirm").
+*   **Form Validation:** Real-time validation for API key formats and email structures to prevent system errors.
+*   **Activity Logging:** Any 403 Forbidden or 500 Internal Server Error is automatically logged with the Admin's session ID for rapid debugging.
+
+## Accessibility Considerations
+*   **WCAG 2.1 AA Compliance:** High contrast ratios for all text elements.
+*   **Keyboard Navigation:** Full "Tab" support for all data tables and form inputs.
+*   **Screen Reader Support:** ARIA labels on all iconography and interactive cards.
+
+## Implementation Notes
+*   **RBAC Enforcement:** Implement as middleware on the backend to verify JWT claims against the Role Permissions table for every request.
+*   **Server-Side Rendering:** Use SSR for the initial dashboard load to ensure immediate visibility of critical KPIs.
+*   **WebSockets:** Use for real-time monitoring of Claude API health and live usage record updates.
+
+## Mermaid Diagrams
+
+### Admin Page Structure
+```mermaid
+graph TD
+    A[Admin Dashboard] --> B[User Management]
+    A --> C[Revenue & Subscriptions]
+    A --> D[System Configuration]
+    A --> E[Security & Audit]
+    B --> B1[User Directory]
+    B --> B2[Session History Review]
+    C --> C1[Plan Management]
+    C --> C2[Billing Logs]
+    D --> D1[Claude API Settings]
+    D --> D2[Branding & Localization]
+    E --> E1[Role-Based Access]
+    E --> E2[Audit Logs]
+```
+
+### User Role Hierarchy
+```mermaid
+graph TD
+    SA[Super Administrator] --> PM[Platform Manager]
+    PM --> SL[Support Lead]
+    SL --> SA[Support Associate]
+    PM --> BS[Billing Specialist]
+```
+
+### Database Relationship Diagram
+```mermaid
+erDiagram
+    USERS ||--o{ CUSTOMER_SUBSCRIPTIONS : has
+    USERS ||--o{ USAGE_RECORDS : generates
+    ROLES ||--o{ ROLE_PERMISSIONS : defines
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : assigned_to
+    SUBSCRIPTION_PLANS ||--o{ CUSTOMER_SUBSCRIPTIONS : applied_to
+    ADMINS ||--o{ AUDIT_LOGS : performs
+```
+
+### User Management Flow
+```mermaid
+sequenceDiagram
+    participant Admin
+    participant UI
+    participant API
+    participant DB
+    Admin->>UI: Select User to Update
+    UI->>API: GET /admin/api/v1/users/{id}
+    API->>DB: Query User Profile
+    DB-->>API: Return User Data
+    API-->>UI: Display Detail View
+    Admin->>UI: Update Awareness Stage
+    UI->>API: PUT /admin/api/v1/users/{id}
+    API->>DB: Update Record
+    DB-->>API: Success
+    API-->>UI: Update Success Notification
+    UI-->>Admin: Show Success Message
+```

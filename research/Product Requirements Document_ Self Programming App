@@ -1,0 +1,124 @@
+# Product Requirements Document: Self Programming App
+**Version:** 1.0
+**Status:** Final / Ready for Development
+**Date:** April 7, 2026
+
+---
+
+## 1. Executive Overview
+**Product Name:** Self Programming
+**Tagline:** Rewire Your Subconscious. Unlock Your Potential.
+**Core Mission:** To empower high-achieving adults to permanently eliminate limiting beliefs and break through their "invisible ceilings" using a proprietary fusion of the Claude AI API and the 3-6-9 manifestation method.
+
+### 1.1 The Problem
+High-achieving adults (aged 25-55) often hit a plateau where conscious effort no longer yields results. Despite consuming vast amounts of self-help content, they remain trapped in cycles of self-sabotage, imposter syndrome, and procrastination. This is caused by outdated subconscious programming that contradicts their conscious goals.
+
+### 1.2 The Solution
+An AI-powered wellness platform that facilitates deep subconscious reprogramming. By combining Socratic AI-guided belief reframing with the rhythmic 3-6-9 affirmation method, the app bypasses conscious resistance to install new, empowering mental "operating systems."
+
+---
+
+## 2. Target Audience & Market Awareness
+### 2.1 Primary Avatar: Elena Vance (The Stalled Striver)
+*   **Demographics:** Female, 42, Senior Project Manager, MBA, $115k/year.
+*   **Psychographics:** High-achieving but anxious; "knowledge hoarder" of self-help; feels like a fraud despite external success.
+*   **Awareness Stage:** **Problem Aware.** She knows her mindset is the problem but doesn't know how to fix it at the root.
+*   **Key Frustrations:** The "Content Loop" (learning without changing) and the "Invisible Ceiling" (paralysis when nearing big goals).
+
+### 2.2 Awareness Stage Expansion
+*   **Solution Aware (Marcus Thorne):** The "Discerning Optimizer." Data-driven entrepreneur looking for the most efficient "leverage" for his mindset.
+*   **Most Aware (Elena Post-Transformation):** The "Integrated Performer." Focused on maintaining her new baseline and amplifying success through advanced modules.
+
+---
+
+## 3. Product Features & Functional Requirements
+
+### 3.1 AI-Guided Belief Reframing (Powered by Claude API)
+*   **Requirement:** A conversational interface where the AI acts as a Socratic guide.
+*   **Logic:** Use the Claude API to identify, challenge, and reframe limiting beliefs through a 5-stage dialogue: Identification, Exploration, Challenge, Reframe, and Affirmation Formulation.
+*   **Technical Implementation:**
+    *   **System Prompt:** "You are an AI-powered subconscious reprogramming guide... use Socratic questioning and CBT principles."
+    *   **Context Management:** Maintain full session history to ensure conversational coherence.
+    *   **Security:** Anonymize PII before sending data to the Claude API; encrypt all session transcripts.
+
+### 3.2 The 3-6-9 Affirmation Engine
+*   **Requirement:** A daily ritual tracker based on the Tesla 3-6-9 method.
+*   **Functionality:**
+    *   **Morning (3x):** Intent setting.
+    *   **Afternoon (6x):** Mid-day realignment.
+    *   **Evening (9x):** Deep subconscious imprinting before sleep.
+*   **Features:** Push notifications at user-defined times; streak tracking; multi-sensory input (typing/speaking).
+
+### 3.3 Subconscious Shift Reports
+*   **Requirement:** Monthly analytical reports on user progress.
+*   **Logic:** AI analyzes session transcripts to identify shifts in linguistic patterns and belief structures.
+*   **Output:** Visual charts of belief evolution and qualitative narrative summaries of progress.
+
+### 3.4 Advanced Performance Modules
+*   **Requirement:** Specialized tracks for Solution/Most Aware users.
+*   **Modules:** "The CEO Mindset," "Wealth Consciousness," "Radical Focus," "Identity Design."
+
+---
+
+## 4. Brand Identity & Style Guide
+### 4.1 Brand Voice: The Empathetic Intellectual
+*   **Tone:** Scientific yet spiritual; empathetic yet rigorous.
+*   **Keywords:** Neuroplasticity, Operating System, Invisible Ceiling, Rewire, Alignment.
+
+### 4.2 Visual Identity
+*   **Aesthetic:** Minimalist, high-end, tech-forward.
+*   **Colors:** Deep Teal (#007A7A), Soft Gold (#D4AF37), Warm Grey (#36454F).
+*   **Typography:** Montserrat (Headings), Open Sans (Body).
+
+---
+
+## 5. Marketing & Launch Strategy
+
+### 5.1 The '3 AM Epiphany' Ad Suite
+*   **Ad 1 (Video):** "Still Stuck in the Self-Help Loop at 3 AM?"
+*   **Ad 2 (Static):** "You've Hit Your Invisible Ceiling. Now What?"
+*   **Ad 3 (Video):** "The 3 AM Thought: Am I Broken?"
+
+### 5.2 Landing Page Architecture (The Invisible Ceiling)
+*   **Hero:** Elena Vance staring at a glass barrier; "Are You a High-Achiever Secretly Asking, 'Am I Broken?'"
+*   **Pain Section:** Agitating the "Self-Help Loop" and the "Invisible Ceiling."
+*   **Solution:** Positioning Self Programming as the "Missing Link" between info and implementation.
+*   **Pricing:** $9.99/month subscription with a 7-day free trial.
+
+### 5.3 7-Day 'Mental Rewire' Email Sequence
+*   **Day 1:** Welcome to the Shift.
+*   **Day 3:** Unmasking the Imposter.
+*   **Day 5:** The Feeling of "I Am Enough."
+*   **Day 7:** Your Breakthrough Awaits (Conversion CTA).
+
+### 5.4 30-Day Social Content Calendar
+*   **Pillars:** The Invisible Ceiling, The Subconscious OS, AI + 3-6-9 Logic, The Transformation.
+*   **Platforms:** TikTok, Reels, LinkedIn.
+
+---
+
+## 6. UX/UI Flow & User Journey
+1.  **Onboarding:** Empathetic capture of the core limiting belief.
+2.  **First Session:** AI-guided reframing using the Claude API.
+3.  **Daily Ritual:** 3-6-9 affirmation sessions triggered by smart notifications.
+4.  **Growth:** Unlocking advanced modules and receiving monthly Shift Reports.
+
+---
+
+## 7. Retention & LTV Strategy
+*   **Phase 1 (Month 1-2):** The Breakthrough (Core Beliefs).
+*   **Phase 2 (Month 3-4):** Stabilization (Habit Streaks).
+*   **Phase 3 (Month 5-8):** Expansion (Performance Modules).
+*   **Phase 4 (Month 9-12+):** Identity Design (The "10-Year Self").
+
+---
+
+## 8. Appendix: Vulnerable User Narratives (Diary Entries)
+*   **Entry 1 (Pre-App):** "I know what to do... why does nothing change? I'm starting to wonder if I'm broken."
+*   **Entry 2 (First Use):** "Something just shifted... this felt like a system designed for my brain."
+*   **Entry 3 (Post-Consistent Use):** "The invisible ceiling hasn't shattered yet, but I can feel cracks forming."
+
+---
+**Lead Magnet:** *The 3-6-9 Manifestation Guide: Unlock Your Subconscious Power* (Full content included in project assets).
+
+**End of PRD**

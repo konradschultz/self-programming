@@ -1,0 +1,134 @@
+# Self Programming App: UX/UI Flow & User Journey
+
+This document outlines the core User Experience (UX) and User Interface (UI) flow for the Self Programming app, designed to guide the Problem Aware avatar (Elena Vance) through a transformative journey. This flow ensures intuitive interaction, consistent engagement, and effective subconscious reprogramming, serving as a critical component for the Product Requirements Document (PRD).
+
+## 1. User Onboarding: From Curiosity to Commitment
+
+**Objective:** To quickly and empathetically onboard new users, capture their core limiting belief, and introduce the app's unique methodology.
+
+**User Journey (Elena's Perspective):**
+
+1.  **App Download & First Open:** Elena downloads the app after seeing an ad or visiting the landing page. She opens it with cautious hope, expecting a familiar self-help experience but hoping for something deeper.
+    *   **UI:** Splash screen with 
+minimalist branding, subtle animation.
+
+2.  **Welcome & Value Proposition:** A brief, empathetic welcome message that reiterates the app's core promise (breaking the invisible ceiling, AI-powered subconscious rewire).
+    *   **UI:** Short, engaging carousel of benefits (3-4 slides) with clear, concise text and inspiring visuals. Option to skip.
+
+3.  **Core Limiting Belief Identification:** The app prompts Elena to identify her primary limiting belief.
+    *   **UI:** Input field with examples (e.g., "I'm not good enough," "I'm a fraud," "I don't deserve success"). Predictive text/suggestions based on common beliefs. Emphatic copy: "What's the one belief holding you back?"
+
+4.  **Manifestation of Belief:** Elena describes how this belief shows up in her life.
+    *   **UI:** Text area for open-ended input. Prompts like "How does this belief impact your decisions?" or "What does it prevent you from doing?" This data feeds the Claude API for personalized reframing.
+
+5.  **Introduction to Methodology:** Brief explanation of AI-guided reframing and the 3-6-9 method.
+    *   **UI:** Animated infographic or short video explaining the core concepts simply. Emphasize the 
+"intelligent" and "consistent" aspects.
+
+6.  **Subscription/Trial Activation:** Prompt for 7-day free trial or subscription.
+    *   **UI:** Clear call to action for trial. Transparent pricing for monthly subscription ($9.99). Reassurance of value.
+
+## 2. Core Features: Daily Engagement & Transformation
+
+**Objective:** To provide intuitive access to the app's core functionalities, ensuring consistent practice and measurable progress.
+
+### 2.1. AI-Guided Belief Reframing Sessions
+
+**Objective:** Facilitate deep, personalized subconscious reprogramming through conversational AI.
+
+**User Journey (Elena's Perspective):**
+
+1.  **Initiating a Session:** Elena accesses the reframing session from the home dashboard.
+    *   **UI:** Prominent 
+button/card on the dashboard: "Start Reframing Session." 
+
+2.  **AI Conversation Interface:** Elena interacts with the Claude API.
+    *   **UI:** Chat-like interface. AI responses are thoughtful, Socratic questions (as per the Prompt Library). User inputs text responses. Clear indication that it's an AI (e.g., a subtle AI avatar or icon). Session progress bar.
+    *   **Key Interactions:**
+        *   **Dynamic Questioning:** AI adapts questions based on Elena's input.
+        *   **Emotional Check-ins:** Occasional prompts like "How does that make you feel?" or "What emotions are coming up?"
+        *   **Summarization:** AI periodically summarizes Elena's insights to ensure clarity and progress.
+        *   **Affirmation Suggestion:** At the end of a successful reframing, the AI suggests a new, empowering affirmation based on the session's insights.
+
+3.  **Affirmation Confirmation & Integration:** Elena confirms or edits the suggested affirmation.
+    *   **UI:** Display of the new affirmation. Option to edit. Confirmation button to add it to her 3-6-9 practice.
+
+### 2.2. 3-6-9 Affirmation Method
+
+**Objective:** To facilitate consistent daily practice of affirmations, making it easy and engaging.
+
+**User Journey (Elena's Perspective):**
+
+1.  **Daily Affirmation Prompts:** Elena receives notifications for her 3, 6, and 9 sessions.
+    *   **UI:** Push notifications at user-defined times (e.g., 7 AM, 1 PM, 10 PM). Clicking the notification opens the app directly to the affirmation screen.
+
+2.  **Affirmation Practice Screen:** Elena engages with her chosen affirmation.
+    *   **UI:** Clean, distraction-free screen displaying the current affirmation. A simple counter for 3, 6, or 9 repetitions. Option to type, speak, or simply read the affirmation. Gentle background music (optional). A visual progress indicator (e.g., a circle filling up).
+    *   **Key Interactions:**
+        *   **Typing/Speaking:** User can type the affirmation or use voice-to-text. This reinforces the belief through multiple senses.
+        *   **Guided Visualization:** Short, optional guided visualization prompt after each session (e.g., "Imagine this affirmation as a seed growing within you").
+        *   **Streak Tracking:** Visual display of current and longest affirmation streaks to encourage consistency.
+
+### 2.3. Progress Tracking & Insights
+
+**Objective:** To provide users with tangible evidence of their subconscious shifts and reinforce their commitment.
+
+**User Journey (Elena's Perspective):**
+
+1.  **Dashboard Overview:** Elena sees her overall progress at a glance.
+    *   **UI:** Home dashboard displaying:
+        *   Current affirmation streak.
+        *   Number of reframed beliefs.
+        *   Upcoming 3-6-9 session reminder.
+        *   Quick access to 
+next reframing session.
+
+2.  **Subconscious Shift Report (Monthly/Quarterly):** A personalized report generated by the Claude API.
+    *   **UI:** Dedicated section in the app. Visualizations (charts, graphs) showing:
+        *   Evolution of key belief patterns (e.g., reduction in "not good enough" sentiment).
+        *   Frequency and impact of reframing sessions.
+        *   Affirmation consistency over time.
+        *   Qualitative insights from AI analysis of user responses, highlighting shifts in language and perspective.
+        *   Recommendations for future focus areas.
+
+## 3. Advanced Features (for Solution & Most Aware Users)
+
+**Objective:** To provide ongoing value and cater to users who have moved beyond initial problem-solving to continuous optimization and growth.
+
+### 3.1. Advanced Modules
+
+**Objective:** Offer specialized reframing and affirmation tracks for specific high-performance areas.
+
+*   **Examples:** "The CEO Mindset," "Radical Focus & Productivity," "Unshakeable Confidence in Public Speaking," "Wealth Consciousness Expansion."
+*   **UI:** A library of premium modules accessible from the dashboard. Each module has a clear description, learning objectives, and a series of AI-guided sessions and affirmations.
+
+### 3.2. Identity Design Sessions
+
+**Objective:** Guide users in consciously designing their future identity and aligning their subconscious with it.
+
+*   **UI:** AI-guided conversational sessions focused on defining desired traits, behaviors, and outcomes for their "10-Year Self." The AI helps users create a powerful "Identity Affirmation" for long-term integration.
+
+### 3.3. "Pattern Interrupt" Notifications
+
+**Objective:** Proactively support users when they might be falling back into old patterns.
+
+*   **UI:** If the app detects (based on usage patterns, self-reported mood, or missed sessions) a potential regression, it sends a gentle, empathetic notification: "Feeling a familiar pull? A quick 2-minute reframing session can help." Direct link to a short, targeted AI session.
+
+## 4. Settings & Profile
+
+**Objective:** Allow users to customize their experience and manage their account.
+
+*   **UI:** Standard settings menu including:
+    *   Notification preferences (time for 3-6-9 reminders).
+    *   Subscription management.
+    *   Data privacy settings.
+    *   Help & Support.
+    *   Ability to review past reframing sessions and affirmations.
+
+## 5. User Feedback & Iteration
+
+**Objective:** Continuously improve the app based on user experience and outcomes.
+
+*   **UI:** In-app feedback forms after sessions. Prompts for ratings and reviews. User forum/community access (future feature).
+
+This UX/UI flow is designed to be intuitive, engaging, and deeply effective, ensuring that Self Programming delivers on its promise of permanent subconscious transformation. It provides a clear roadmap for development and a compelling user journey for the PRD.
